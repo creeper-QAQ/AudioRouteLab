@@ -1,6 +1,6 @@
 # Third-party software notices
 
-Original AudioRoute Lab code is licensed under GPL-3.0-only. Third-party components retain their own copyright and license terms. This project is not affiliated with Shizuku, WeChat, Android, or any handset manufacturer.
+Original AudioRoute Lab code is licensed under the MIT License. Third-party components retain their own copyright and license terms. This project is not affiliated with Shizuku, WeChat, Android, or any handset manufacturer.
 
 - **Shizuku API, provider, shared and aidl 13.1.5** — Copyright (c) 2021 RikkaW. MIT license, [upstream source and license](https://github.com/RikkaApps/Shizuku-API/blob/master/LICENSE). See [full MIT notice](docs/licenses/Shizuku-API-MIT.txt). Dependencies are fetched from Maven Central; Shizuku itself is a separately installed application, not bundled as an app.
 - **Gradle Wrapper 8.13** — original authors. Apache License 2.0. The generated wrapper shell and batch scripts preserve their original license headers; the unmodified wrapper JAR contains its license. [Upstream source](https://github.com/gradle/gradle). [Apache-2.0 text](docs/licenses/Apache-2.0.txt).

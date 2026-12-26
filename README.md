@@ -55,6 +55,6 @@ bash tools/build-direct.sh
 
 ## 许可证
 
-本项目原始代码使用 [GNU GPL v3.0](LICENSE)（GPL-3.0-only）。第三方组件保留其许可证和版权声明，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本项目原始代码使用 [MIT License](LICENSE)。第三方组件保留其许可证和版权声明，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 本工具为独立实验项目，非微信、Shizuku 或设备厂商官方产品。
