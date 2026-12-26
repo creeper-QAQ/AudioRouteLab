@@ -1,0 +1,8 @@
+# Architecture / 技术设计
+
+1. Android 通信模式常会将媒体从 A2DP 切到 SCO/HFP 或手机输出；单改 MEDIA 的首选设备不保证实际轨路由。项目曾验证偏好写入和清除成功但实际媒体仍外放。
+2. Shizuku 的非 Root Shell UserService 使用 Android 16 IAudioService 动态 AudioPolicy mix。仅 RENDER（不设置 LOOPBACK），匹配 USAGE_MEDIA 且排除当前微信 UID；目标唯一 A2DP。真实语音输出必须确认独立 voip_rx 并保持听筒，SCO 不活动。参考 [AOSP AudioPolicyManager](https://android.googlesource.com/platform/frameworks/av/+/refs/heads/android16-qpr2-release/services/audiopolicy/managerdefault/AudioPolicyManager.cpp) / [AudioService](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android16-qpr2-release/services/core/java/com/android/server/audio/AudioService.java)。
+3. Smart standby: visible foreground service, no fixed lease duration, approximately 10s communication/30s ordinary standby read-only checks with device/mode callbacks. When eligible, revalidate and commit a local recovery journal before registering. 
+4. Active session: ~12s health guard and 35s heartbeat-loss safety; actual track/output samples and metadata distinguish registration from audible result. Environment changes stop this registration and permit rearm only after two-layer acknowledged cleanup; abnormal states pause instead of retrying indefinitely.
+5. Rollback unregisters only the callback created by this dedicated service; verifies framework and native registries. If a registration/rollback is unconfirmed, a bounded dedicated-process exit uses AOSP callback death as fallback. OEM behavior is not guaranteed. No automatic mutation across unexpected process death, boot or Shizuku shutdown.
+6. Diagnostics bounded local history and opt-in raw output. No source log from a private phone is included in this repository. Unit tests use synthetic fixtures.
